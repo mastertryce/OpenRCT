@@ -2,6 +2,7 @@
 
 #include "RctProtocol.h"
 #include "RctTypes.h"
+#include <QHash>
 #include <QMutex>
 #include <QObject>
 #include <QSet>
@@ -61,6 +62,8 @@ private:
     TelemetrySnapshot m_lastSnapshot;
     std::atomic<int> m_priorityPending{0};
     QSet<quint32> m_unsupportedSlowOids;
+    QSet<quint32> m_knownSlowOids;
+    QHash<quint32, int> m_slowOidMissCount;
 };
 
 /**

@@ -173,6 +173,8 @@ void RctWorker::setTarget(const QString& host, int port) {
     m_host = host.trimmed();
     m_port = port;
     m_unsupportedSlowOids.clear();
+    m_knownSlowOids.clear();
+    m_slowOidMissCount.clear();
     emit logMessage(QStringLiteral("INFO"), QStringLiteral("Ziel gesetzt: %1:%2").arg(m_host).arg(m_port));
 }
 
@@ -271,10 +273,20 @@ void RctWorker::pollTelemetry(bool includeSlow, bool includeLiveCells) {
     auto pollRead = [&](quint32 id) -> std::optional<QByteArray> {
         if (m_priorityPending.load() > 0) return std::nullopt;
         if (inSlowSection && m_unsupportedSlowOids.contains(id)) return std::nullopt;
-        auto raw = readRawOid(sock, parser, id, 900, 1, true);
-        if (!raw && inSlowSection && okReads >= 5 && m_priorityPending.load() == 0 &&
-            sock.state() == QAbstractSocket::ConnectedState) {
-            m_unsupportedSlowOids.insert(id);
+        const int timeoutMs = inSlowSection ? 1500 : 1000;
+        auto raw = readRawOid(sock, parser, id, timeoutMs, 1, true);
+        if (raw) {
+            if (inSlowSection) {
+                m_knownSlowOids.insert(id);
+                m_slowOidMissCount.remove(id);
+            }
+        } else if (inSlowSection && !m_knownSlowOids.contains(id) && okReads >= 5 &&
+                   m_priorityPending.load() == 0 &&
+                   sock.state() == QAbstractSocket::ConnectedState) {
+            const int misses = ++m_slowOidMissCount[id];
+            if (misses >= 3) {
+                m_unsupportedSlowOids.insert(id);
+            }
         }
         return raw;
     };
@@ -507,12 +519,12 @@ void RctWorker::pollTelemetry(bool includeSlow, bool includeLiveCells) {
         // Battery modules
         QVector<BatteryModuleInfo> mods;
         for (int i = 0; i < 6; ++i) {
-            const QString sn = readStr(oid::kModuleSn[i], QString());
-            if (sn.isEmpty()) continue;
             BatteryModuleInfo prevMod;
             for (const auto& pm : s.modules) {
                 if (pm.index == i) prevMod = pm;
             }
+            const QString sn = readStr(oid::kModuleSn[i], prevMod.serialNumber);
+            if (sn.isEmpty()) continue;
             BatteryModuleInfo m;
             m.index = i;
             m.serialNumber = sn;
