@@ -7,7 +7,34 @@
 * **Dauerhafte Speicherung (`/data`):** SQLite-Langzeitarchiv (`archive.db`), Server-Konfiguration (`server.json`), Passwort-Hash (`auth.json`), Backups und Snapshots.
 * **Architekturen:** `linux/amd64` und `linux/arm64` (z. B. Raspberry Pi, NAS, Proxmox, MikroTik RB5009 mit angehängtem USB-Speicher).
 
-*Hinweis:* Wer ausschließlich einen minimalen TCP-Proxy (~2–3 MB) ohne Web-UI und Archiv benötigt, kann weiterhin den separaten Container `ghcr.io/mastertryce/rct-proxy` nutzen (siehe `docker/rct-proxy/`).
+*Hinweis:* Wer ausschließlich einen minimalen TCP-Proxy (~2–3 MB) ohne Web-UI und Archiv benötigt, kann weiterhin den separaten Container `ghcr.io/mastertryce/rct-proxy` nutzen (siehe [docker/rct-proxy/README.md](../rct-proxy/README.md)).
+
+<p align="center">
+  <img src="../../docs/screenshots/web/01-overview-dark.png" alt="Web-Oberfläche – Übersicht" width="96%" />
+</p>
+
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="../../docs/screenshots/web/04-energy-tariff.png" alt="Dynamische Stromtarife (Tibber / aWATTar)" width="100%" /><br />
+      <sub><strong>Dynamische Stromtarife</strong> (aWATTar &amp; Tibber)</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="../../docs/screenshots/web/03-battery-heatmap.png" alt="96-Zellen-Heatmap" width="100%" /><br />
+      <sub><strong>Batterie &amp; 96-Zellen-Heatmap</strong></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="../../docs/screenshots/web/05-settings-schedule.png" alt="Wochenzeitplan und Einstellungen" width="100%" /><br />
+      <sub><strong>Zeitpläne &amp; Einstellungen</strong></sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="../../docs/screenshots/web/06-proxy-server.png" alt="RCT-Proxy & Protokoll" width="100%" /><br />
+      <sub><strong>RCT-Proxy &amp; Protokoll</strong></sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
