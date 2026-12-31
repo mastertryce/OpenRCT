@@ -34,7 +34,7 @@ EXTRA_OIDS = [
         "RctDataType::Float",
         "RctDataType::Float",
         "W",
-        "Max. battery discharge power to the house load",
+        "Max. battery discharge power to the house load (effect unknown)",
     ),
 ]
 
