@@ -124,7 +124,7 @@ func (p *Proxy) Start(ctx context.Context) error {
 	p.listener = ln
 	p.mu.Unlock()
 
-	log.Printf("rct-proxy listening on %s -> upstream %s (readOnly=%v, liveCache=%s, slowCache=%s, writeAllow=%v)",
+	log.Printf("openrct-proxy listening on %s -> upstream %s (readOnly=%v, liveCache=%s, slowCache=%s, writeAllow=%v)",
 		ln.Addr().String(), p.cfg.Upstream, p.cfg.ReadOnly, p.cfg.LiveCacheTTL, p.cfg.SlowCacheTTL, p.cfg.WriteAllowIPs)
 
 	var wg sync.WaitGroup

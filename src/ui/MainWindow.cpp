@@ -28,7 +28,7 @@
 namespace rct {
 
 MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
-    setWindowTitle(QStringLiteral("RCT Power Control"));
+    setWindowTitle(QStringLiteral("OpenRCT"));
     resize(1320, 840);
     setMinimumSize(1020, 680);
 
@@ -123,17 +123,17 @@ void MainWindow::buildMenuBar() {
 
     auto* helpMenu = menuBar()->addMenu(QStringLiteral("&Hilfe"));
     auto* aboutAct = helpMenu->addAction(themeIcon(QStringLiteral("help-about")),
-                                         QStringLiteral("Über RCT Power Control"));
+                                         QStringLiteral("Über OpenRCT"));
     aboutAct->setMenuRole(QAction::AboutRole);
     connect(aboutAct, &QAction::triggered, this, [this] {
         QMessageBox::about(
             this,
-            QStringLiteral("Über RCT Power Control v1.4.0"),
-            QStringLiteral("<b>RCT Power Control v1.4.0</b><br><br>"
+            QStringLiteral("Über OpenRCT v2.0.0"),
+            QStringLiteral("<b>OpenRCT v2.0.0</b><br><br>"
                            "Native C++20 / Qt6 Desktop-Anwendung für RCT Power Wechselrichter &amp; Batteriespeicher "
                            "(lokal über TCP Port 8899, ohne Cloud).<br><br>"
                            "• 897 RCT-Register &amp; 96-Zellen-Heatmap<br>"
-                           "• Eingebauter RCT-Proxy / Multiplexer (+ ARM64 MikroTik RB5009 Container)<br>"
+                           "• Eingebauter OpenRCT-Proxy / Multiplexer (+ ARM64 MikroTik RB5009 Container)<br>"
                            "• 1-Klick-Szenarien, aWATTar/Tibber-Tarife &amp; Euro-Rechner<br>"
                            "• SQLite-Langzeitarchiv, PDF/HTML-Bericht &amp; Komplett-Snapshots<br>"
                            "• Überschuss-Relais, Zeitpläne &amp; Netzwerk-/Datenschutz-Check<br><br>"
@@ -778,7 +778,16 @@ void MainWindow::openAlertSettingsDialog() {
 }
 
 void MainWindow::loadSettings() {
-    QSettings cfg(QStringLiteral("RCTPowerDesktop"), QStringLiteral("RCTPowerControl"));
+    QSettings cfg(QStringLiteral("OpenRCT"), QStringLiteral("OpenRCT"));
+    if (!cfg.contains(QStringLiteral("host"))) {
+        QSettings legacy(QStringLiteral("RCTPowerDesktop"), QStringLiteral("RCTPowerControl"));
+        if (legacy.contains(QStringLiteral("host"))) {
+            for (const QString& key : legacy.allKeys()) {
+                cfg.setValue(key, legacy.value(key));
+            }
+            cfg.sync();
+        }
+    }
     m_hostEdit->setText(cfg.value(QStringLiteral("host"), QStringLiteral("192.168.178.100")).toString());
     m_portSpin->setValue(cfg.value(QStringLiteral("port"), 8899).toInt());
     const int iv = cfg.value(QStringLiteral("interval_ms"), 5000).toInt();
@@ -833,7 +842,7 @@ void MainWindow::loadSettings() {
 }
 
 void MainWindow::saveSettings() {
-    QSettings cfg(QStringLiteral("RCTPowerDesktop"), QStringLiteral("RCTPowerControl"));
+    QSettings cfg(QStringLiteral("OpenRCT"), QStringLiteral("OpenRCT"));
     cfg.setValue(QStringLiteral("host"), m_hostEdit->text().trimmed());
     cfg.setValue(QStringLiteral("port"), m_portSpin->value());
     cfg.setValue(QStringLiteral("interval_ms"), m_intervalCombo->currentData().toInt());

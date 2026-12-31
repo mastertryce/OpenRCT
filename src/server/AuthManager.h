@@ -8,7 +8,7 @@
 namespace rct {
 
 /**
- * Password & session manager for rct-power-control-server.
+ * Password & session manager for openrct-server.
  * Uses PBKDF2-HMAC-SHA256 (pure QtCore) with random 16-byte salt.
  * Only salted hashes are persisted in <dataDir>/auth.json.
  */

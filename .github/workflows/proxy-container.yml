@@ -1,15 +1,15 @@
-name: Build & Publish rct-proxy Container (ARM64 RB5009 & AMD64)
+name: Build & Publish openrct-proxy Container (ARM64 RB5009 & AMD64)
 
 on:
   push:
     branches: [main]
     tags: ["v*"]
     paths:
-      - "docker/rct-proxy/**"
+      - "docker/openrct-proxy/**"
       - ".github/workflows/proxy-container.yml"
   pull_request:
     paths:
-      - "docker/rct-proxy/**"
+      - "docker/openrct-proxy/**"
       - ".github/workflows/proxy-container.yml"
   workflow_dispatch:
 
@@ -25,11 +25,11 @@ jobs:
 
       - name: Run Go unit tests
         run: |
-          docker run --rm -v "${PWD}/docker/rct-proxy:/src" -w /src golang:1.24-alpine go test -v ./...
+          docker run --rm -v "${PWD}/docker/openrct-proxy:/src" -w /src golang:1.24-alpine go test -v ./...
 
       - name: Set up Docker Buildx
         run: |
-          docker buildx create --name rct-builder --use
+          docker buildx create --name openrct-builder --use
           docker buildx inspect --bootstrap
 
       - name: Export ARM64 tarball for MikroTik RB5009
@@ -40,10 +40,10 @@ jobs:
             --build-arg TARGETOS=linux \
             --build-arg TARGETARCH=arm64 \
             --load \
-            -t rct-proxy:latest \
-            docker/rct-proxy
-          docker save -o dist/rct-proxy-arm64.tar rct-proxy:latest
-          ls -lh dist/rct-proxy-arm64.tar
+            -t openrct-proxy:latest \
+            docker/openrct-proxy
+          docker save -o dist/openrct-proxy-arm64.tar openrct-proxy:latest
+          ls -lh dist/openrct-proxy-arm64.tar
 
       - name: Login to GHCR (main / tag)
         if: github.event_name != 'pull_request'
@@ -56,23 +56,23 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
-          TAGS="-t ghcr.io/${OWNER}/rct-proxy:latest"
+          TAGS="-t ghcr.io/${OWNER}/openrct-proxy:latest"
           if [ "${{ github.ref_type }}" = "tag" ]; then
-            TAGS="${TAGS} -t ghcr.io/${OWNER}/rct-proxy:${{ github.ref_name }}"
+            TAGS="${TAGS} -t ghcr.io/${OWNER}/openrct-proxy:${{ github.ref_name }}"
           fi
           docker buildx build \
             --platform linux/amd64,linux/arm64 \
             --push \
             ${TAGS} \
-            docker/rct-proxy
+            docker/openrct-proxy
 
-      - name: Attach rct-proxy-arm64.tar to GitHub Release (on tag)
+      - name: Attach openrct-proxy-arm64.tar to GitHub Release (on tag)
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
-            gh release upload "${GITHUB_REF_NAME}" dist/rct-proxy-arm64.tar --clobber
+            gh release upload "${GITHUB_REF_NAME}" dist/openrct-proxy-arm64.tar --clobber
           else
-            gh release create "${GITHUB_REF_NAME}" dist/rct-proxy-arm64.tar --generate-notes
+            gh release create "${GITHUB_REF_NAME}" dist/openrct-proxy-arm64.tar --generate-notes
           fi

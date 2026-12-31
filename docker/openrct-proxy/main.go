@@ -79,7 +79,7 @@ func main() {
 
 	proxy := NewProxy(cfg)
 	if err := proxy.Start(ctx); err != nil {
-		log.Fatalf("rct-proxy fatal: %v", err)
+		log.Fatalf("openrct-proxy fatal: %v", err)
 	}
-	log.Println("rct-proxy stopped cleanly")
+	log.Println("openrct-proxy stopped cleanly")
 }

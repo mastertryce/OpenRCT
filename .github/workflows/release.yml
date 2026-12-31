@@ -35,7 +35,7 @@ jobs:
         run: |
           mkdir -p build/app
           cd build/app
-          qmake6 ../../rct-power-control.pro
+          qmake6 ../../openrct.pro
           make -j$(nproc)
 
       - name: Package x86_64 AppImage
@@ -50,18 +50,18 @@ jobs:
             https://github.com/linuxdeploy/linuxdeploy-plugin-qt/releases/download/continuous/linuxdeploy-plugin-qt-x86_64.AppImage
           chmod +x linuxdeploy-x86_64.AppImage linuxdeploy-plugin-qt-x86_64.AppImage
 
-          install -Dm755 build/app/rct-power-control AppDir/usr/bin/rct-power-control
-          install -Dm644 resources/rct-power-control.svg AppDir/usr/share/icons/hicolor/scalable/apps/rct-power-control.svg
-          install -Dm644 resources/rct-power-control.png AppDir/usr/share/icons/hicolor/256x256/apps/rct-power-control.png
-          install -Dm644 resources/rct-power-control.png AppDir/rct-power-control.png
-          ln -sf rct-power-control.png AppDir/.DirIcon
-          install -Dm644 packaging/rct-power-control.desktop AppDir/usr/share/applications/rct-power-control.desktop
+          install -Dm755 build/app/openrct AppDir/usr/bin/openrct
+          install -Dm644 resources/openrct.svg AppDir/usr/share/icons/hicolor/scalable/apps/openrct.svg
+          install -Dm644 resources/openrct.png AppDir/usr/share/icons/hicolor/256x256/apps/openrct.png
+          install -Dm644 resources/openrct.png AppDir/openrct.png
+          ln -sf openrct.png AppDir/.DirIcon
+          install -Dm644 packaging/openrct.desktop AppDir/usr/share/applications/openrct.desktop
 
           mkdir -p dist
-          LDAI_OUTPUT=dist/RCT-Power-Control-x86_64.AppImage ./linuxdeploy-x86_64.AppImage \
+          LDAI_OUTPUT=dist/OpenRCT-x86_64.AppImage ./linuxdeploy-x86_64.AppImage \
             --appdir AppDir \
-            --desktop-file AppDir/usr/share/applications/rct-power-control.desktop \
-            --icon-file AppDir/usr/share/icons/hicolor/256x256/apps/rct-power-control.png \
+            --desktop-file AppDir/usr/share/applications/openrct.desktop \
+            --icon-file AppDir/usr/share/icons/hicolor/256x256/apps/openrct.png \
             --plugin qt \
             --output appimage
 
@@ -71,8 +71,8 @@ jobs:
       - name: Upload AppImage artifact
         uses: actions/upload-artifact@v7
         with:
-          name: RCT-Power-Control-x86_64.AppImage
-          path: dist/RCT-Power-Control-x86_64.AppImage
+          name: OpenRCT-x86_64.AppImage
+          path: dist/OpenRCT-x86_64.AppImage
 
       - name: Attach to GitHub Release (on tag)
         if: startsWith(github.ref, 'refs/tags/v')
@@ -80,9 +80,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
-            gh release upload "${GITHUB_REF_NAME}" dist/RCT-Power-Control-x86_64.AppImage --clobber
+            gh release upload "${GITHUB_REF_NAME}" dist/OpenRCT-x86_64.AppImage --clobber
           else
-            gh release create "${GITHUB_REF_NAME}" dist/RCT-Power-Control-x86_64.AppImage --generate-notes
+            gh release create "${GITHUB_REF_NAME}" dist/OpenRCT-x86_64.AppImage --generate-notes
           fi
 
   build-windows:
@@ -124,18 +124,18 @@ jobs:
           set "CL=/MP"
           mkdir build\app
           cd build\app
-          qmake ..\..\rct-power-control.pro "CONFIG+=release"
+          qmake ..\..\openrct.pro "CONFIG+=release"
           nmake
 
       - name: Package portable Windows ZIP (windeployqt)
         shell: pwsh
         run: |
-          $stage = "dist\RCT-Power-Control-win64"
+          $stage = "dist\OpenRCT-win64"
           New-Item -ItemType Directory -Force -Path $stage | Out-Null
-          Copy-Item "build\app\release\rct-power-control.exe" "$stage\" -Force
+          Copy-Item "build\app\release\openrct.exe" "$stage\" -Force
           Copy-Item "LICENSE" "$stage\" -Force
 
-          & "C:\Qt\6.8.3\msvc2022_64\bin\windeployqt.exe" --release --no-translations "$stage\rct-power-control.exe"
+          & "C:\Qt\6.8.3\msvc2022_64\bin\windeployqt.exe" --release --no-translations "$stage\openrct.exe"
 
           $pluginChecks = @(
             @{ Rel = "sqldrivers\qsqlite.dll"; Src = "C:\Qt\6.8.3\msvc2022_64\plugins\sqldrivers\qsqlite.dll" },
@@ -169,7 +169,7 @@ jobs:
             }
           }
 
-          $zip = "dist\RCT-Power-Control-win64-portable.zip"
+          $zip = "dist\OpenRCT-win64-portable.zip"
           if (Test-Path $zip) { Remove-Item $zip -Force }
           Compress-Archive -Path "$stage\*" -DestinationPath $zip -CompressionLevel Optimal
           Get-Item $zip | Format-List Name, Length
@@ -177,8 +177,8 @@ jobs:
       - name: Upload Windows portable ZIP artifact
         uses: actions/upload-artifact@v7
         with:
-          name: RCT-Power-Control-win64-portable.zip
-          path: dist/RCT-Power-Control-win64-portable.zip
+          name: OpenRCT-win64-portable.zip
+          path: dist/OpenRCT-win64-portable.zip
 
       - name: Attach Windows ZIP to GitHub Release (on tag)
         if: startsWith(github.ref, 'refs/tags/v')
@@ -187,7 +187,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
-            gh release upload "${GITHUB_REF_NAME}" dist/RCT-Power-Control-win64-portable.zip --clobber
+            gh release upload "${GITHUB_REF_NAME}" dist/OpenRCT-win64-portable.zip --clobber
           else
-            gh release create "${GITHUB_REF_NAME}" dist/RCT-Power-Control-win64-portable.zip --generate-notes
+            gh release create "${GITHUB_REF_NAME}" dist/OpenRCT-win64-portable.zip --generate-notes
           fi

@@ -1,7 +1,7 @@
 services:
-  rct-proxy:
-    image: ghcr.io/mastertryce/rct-proxy:latest
-    container_name: rct-proxy
+  openrct-proxy:
+    image: ghcr.io/mastertryce/openrct-proxy:latest
+    container_name: openrct-proxy
     restart: unless-stopped
     ports:
       - "8899:8899"

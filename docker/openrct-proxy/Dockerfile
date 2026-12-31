@@ -10,14 +10,14 @@ COPY go.mod .
 COPY *.go .
 
 RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} \
-    go build -trimpath -ldflags="-s -w" -o /out/rct-proxy .
+    go build -trimpath -ldflags="-s -w" -o /out/openrct-proxy .
 
 FROM scratch
-LABEL org.opencontainers.image.title="rct-proxy"
-LABEL org.opencontainers.image.description="Ultra-lightweight RCT Power TCP multiplexer/proxy (ideal for MikroTik RB5009)"
-LABEL org.opencontainers.image.source="https://github.com/mastertryce/rct-power-control"
+LABEL org.opencontainers.image.title="openrct-proxy"
+LABEL org.opencontainers.image.description="OpenRCT ultra-lightweight RCT Power TCP multiplexer/proxy (ideal for MikroTik RB5009)"
+LABEL org.opencontainers.image.source="https://github.com/mastertryce/OpenRCT"
 LABEL org.opencontainers.image.licenses="GPL-3.0-or-later"
 
-COPY --from=builder /out/rct-proxy /rct-proxy
+COPY --from=builder /out/openrct-proxy /openrct-proxy
 EXPOSE 8899
-ENTRYPOINT ["/rct-proxy"]
+ENTRYPOINT ["/openrct-proxy"]

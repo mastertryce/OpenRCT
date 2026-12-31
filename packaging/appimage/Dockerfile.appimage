@@ -35,25 +35,25 @@ CMD ["/bin/bash", "-c", "\
     rm -rf /tmp/build /tmp/AppDir && \
     mkdir -p /tmp/build/app /tmp/build/tests /src/dist && \
     cd /tmp/build/tests && qmake6 /src/rct-protocol-tests.pro && make -j$(nproc) && ./rct-protocol-tests && \
-    cd /tmp/build/app && qmake6 /src/rct-power-control.pro && make -j$(nproc) && \
-    install -Dm755 /tmp/build/app/rct-power-control /tmp/AppDir/usr/bin/rct-power-control && \
-    install -Dm644 /src/resources/rct-power-control.svg /tmp/AppDir/usr/share/icons/hicolor/scalable/apps/rct-power-control.svg && \
-    install -Dm644 /src/resources/rct-power-control.png /tmp/AppDir/usr/share/icons/hicolor/256x256/apps/rct-power-control.png && \
-    install -Dm644 /src/resources/rct-power-control.png /tmp/AppDir/rct-power-control.png && \
-    ln -sf rct-power-control.png /tmp/AppDir/.DirIcon && \
-    install -Dm644 /src/packaging/rct-power-control.desktop /tmp/AppDir/usr/share/applications/rct-power-control.desktop && \
+    cd /tmp/build/app && qmake6 /src/openrct.pro && make -j$(nproc) && \
+    install -Dm755 /tmp/build/app/openrct /tmp/AppDir/usr/bin/openrct && \
+    install -Dm644 /src/resources/openrct.svg /tmp/AppDir/usr/share/icons/hicolor/scalable/apps/openrct.svg && \
+    install -Dm644 /src/resources/openrct.png /tmp/AppDir/usr/share/icons/hicolor/256x256/apps/openrct.png && \
+    install -Dm644 /src/resources/openrct.png /tmp/AppDir/openrct.png && \
+    ln -sf openrct.png /tmp/AppDir/.DirIcon && \
+    install -Dm644 /src/packaging/openrct.desktop /tmp/AppDir/usr/share/applications/openrct.desktop && \
     export QMAKE=/usr/bin/qmake6 && \
     export EXTRA_QT_PLUGINS='wayland-decoration-client;wayland-graphics-integration-client;wayland-shell-integration;platforms;iconengines;imageformats;tls;sqldrivers' && \
-    export LDAI_OUTPUT=/src/dist/RCT-Power-Control-x86_64.AppImage && \
+    export LDAI_OUTPUT=/src/dist/OpenRCT-x86_64.AppImage && \
     cd /src/dist && \
     /opt/tools/linuxdeploy-x86_64.AppImage \
       --appdir /tmp/AppDir \
-      --desktop-file /tmp/AppDir/usr/share/applications/rct-power-control.desktop \
-      --icon-file /tmp/AppDir/usr/share/icons/hicolor/256x256/apps/rct-power-control.png \
+      --desktop-file /tmp/AppDir/usr/share/applications/openrct.desktop \
+      --icon-file /tmp/AppDir/usr/share/icons/hicolor/256x256/apps/openrct.png \
       --plugin qt \
       --output appimage && \
     test -s /tmp/AppDir/.DirIcon && \
     file -L /tmp/AppDir/.DirIcon | grep -qi 'PNG image data' && \
-    chmod 755 /src/dist/RCT-Power-Control-x86_64.AppImage && \
-    ls -lh /src/dist/RCT-Power-Control-x86_64.AppImage \
+    chmod 755 /src/dist/OpenRCT-x86_64.AppImage && \
+    ls -lh /src/dist/OpenRCT-x86_64.AppImage \
 "]

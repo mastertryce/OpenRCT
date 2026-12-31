@@ -118,7 +118,7 @@ QString HealthReportGenerator::buildHtmlReport(const TelemetrySnapshot& s, const
 <html lang="de">
 <head>
 <meta charset="utf-8" />
-<title>RCT Power Control – Wartungs- &amp; Gesundheitsbericht</title>
+<title>OpenRCT – Wartungs- &amp; Gesundheitsbericht</title>
 <style>
   body { font-family: "Noto Sans", "DejaVu Sans", sans-serif; color: #1f2937; margin: 22px; font-size: 10pt; }
   h1 { font-size: 18pt; margin: 0 0 4px 0; color: #0f766e; }
@@ -136,7 +136,7 @@ QString HealthReportGenerator::buildHtmlReport(const TelemetrySnapshot& s, const
 </style>
 </head>
 <body>
-  <h1>RCT Power Control — Wartungs- &amp; Gesundheitsbericht</h1>
+  <h1>OpenRCT — Wartungs- &amp; Gesundheitsbericht</h1>
   <div class="sub">
     Gerät: <b>%1</b> &nbsp;|&nbsp; Seriennummer: <b>%2</b> &nbsp;|&nbsp; Firmware: <b>%3</b> (Werk: %4) &nbsp;|&nbsp; Erstellt am: %5
   </div>
@@ -188,7 +188,7 @@ QString HealthReportGenerator::buildHtmlReport(const TelemetrySnapshot& s, const
   </table>
 
   <div class="footer">
-    Lokal erstellt durch RCT Power Control v1.1.0 (ohne Cloud-Übertragung). Alle Angaben basieren auf den live ausgelesenen Registern des Wechselrichters.
+    Lokal erstellt durch OpenRCT v2.0.0 (ohne Cloud-Übertragung). Alle Angaben basieren auf den live ausgelesenen Registern des Wechselrichters.
   </div>
 </body>
 </html>)HTML")

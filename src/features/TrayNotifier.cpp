@@ -11,12 +11,12 @@
 namespace rct {
 
 TrayNotifier::TrayNotifier(QObject* parent) : QObject(parent) {
-    m_baseIcon = QIcon(QStringLiteral(":/icons/rct-power-control.svg"));
+    m_baseIcon = QIcon(QStringLiteral(":/icons/openrct.svg"));
     m_available = QSystemTrayIcon::isSystemTrayAvailable();
     if (!m_available) return;
 
     m_tray = new QSystemTrayIcon(m_baseIcon, this);
-    m_tray->setToolTip(QStringLiteral("RCT Power Control"));
+    m_tray->setToolTip(QStringLiteral("OpenRCT"));
 
     m_menu = new QMenu();
     m_statusAction = m_menu->addAction(QStringLiteral("Warte auf Wechselrichter…"));
@@ -127,7 +127,7 @@ void TrayNotifier::onTelemetry(const TelemetrySnapshot& s) {
     if (m_available && m_tray) {
         const QString pvStr = QStringLiteral("%1 kW").arg(s.pvTotalPower() / 1000.0f, 0, 'f', 2);
         const QString gridStr = QStringLiteral("%1 W").arg(s.gridPowerSum, 0, 'f', 0);
-        const QString tip = QStringLiteral("RCT Power Control\nPV: %1  |  SOC: %2 %\nNetz: %3 (%4)")
+        const QString tip = QStringLiteral("OpenRCT\nPV: %1  |  SOC: %2 %\nNetz: %3 (%4)")
             .arg(pvStr)
             .arg(s.batterySocPct, 0, 'f', 1)
             .arg(gridStr, s.gridPowerSum > 10.0f ? QStringLiteral("Bezug") : QStringLiteral("Einspeisung"));

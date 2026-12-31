@@ -1,6 +1,6 @@
 <RCC>
     <qresource prefix="/icons">
-        <file alias="rct-power-control.svg">rct-power-control.svg</file>
+        <file alias="openrct.svg">openrct.svg</file>
     </qresource>
     <qresource prefix="/icons/ui">
         <file alias="application-exit.svg">icons/application-exit.svg</file>

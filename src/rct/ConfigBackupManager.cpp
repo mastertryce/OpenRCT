@@ -16,7 +16,7 @@ QString ConfigBackupManager::backupDir() {
         ? QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)
         : envDir;
     if (base.isEmpty()) {
-        base = QDir::homePath() + QStringLiteral("/.local/share/rct-power-control");
+        base = QDir::homePath() + QStringLiteral("/.local/share/openrct");
     }
     QString dir = base + QStringLiteral("/backups");
     QDir().mkpath(dir);

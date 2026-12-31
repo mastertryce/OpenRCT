@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Builds a self-contained, ad-hoc signed "RCT Power Control.app" in dist/.
+# Builds a self-contained, ad-hoc signed "OpenRCT.app" in dist/.
 # Requires the Xcode Command Line Tools and Qt 6.7+ (brew install qtbase qtsvg).
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
 BUILD_DIR="$ROOT_DIR/build/macos"
-APP="$ROOT_DIR/dist/RCT Power Control.app"
+APP="$ROOT_DIR/dist/OpenRCT.app"
 
 QMAKE="${QMAKE:-$(command -v qmake6 || command -v qmake || true)}"
 if [[ -z "$QMAKE" ]]; then
@@ -20,14 +20,14 @@ echo "==> Compiling..."
 mkdir -p "$BUILD_DIR"
 (
     cd "$BUILD_DIR"
-    "$QMAKE" "$ROOT_DIR/rct-power-control.pro"
+    "$QMAKE" "$ROOT_DIR/openrct.pro"
     make -j"$(sysctl -n hw.ncpu)"
 )
 
 echo "==> Bundling Qt..."
 mkdir -p "$ROOT_DIR/dist"
 rm -rf "$APP"
-cp -R "$BUILD_DIR/rct-power-control.app" "$APP"
+cp -R "$BUILD_DIR/openrct.app" "$APP"
 "$MACDEPLOYQT" "$APP" -libpath="$QT_LIBS"
 codesign --force --deep --sign - "$APP"
 codesign --verify --deep --strict "$APP"

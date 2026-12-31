@@ -17,12 +17,12 @@ void handleSignal(int) {
 
 int main(int argc, char* argv[]) {
     QCoreApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("rct-power-control-server"));
-    app.setOrganizationName(QStringLiteral("rct-power-control"));
-    app.setApplicationVersion(QStringLiteral("1.4.0"));
+    app.setApplicationName(QStringLiteral("openrct-server"));
+    app.setOrganizationName(QStringLiteral("OpenRCT"));
+    app.setApplicationVersion(QStringLiteral("2.0.0"));
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Headless RCT Power Server mit Material-Design-3-Web-UI und integriertem TCP-Proxy"));
+    parser.setApplicationDescription(QStringLiteral("OpenRCT Server – Headless RCT Power Server mit Material-Design-3-Web-UI und integriertem TCP-Proxy"));
     parser.addHelpOption();
     parser.addVersionOption();
 

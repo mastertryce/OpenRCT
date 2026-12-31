@@ -6,11 +6,11 @@
 
 int main(int argc, char* argv[]) {
     QApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("RCT Power Control"));
-    app.setApplicationVersion(QStringLiteral("1.4.0"));
-    app.setOrganizationName(QStringLiteral("RCTPowerDesktop"));
-    app.setDesktopFileName(QStringLiteral("rct-power-control"));
-    app.setWindowIcon(QIcon(QStringLiteral(":/icons/rct-power-control.svg")));
+    app.setApplicationName(QStringLiteral("OpenRCT"));
+    app.setApplicationVersion(QStringLiteral("2.0.0"));
+    app.setOrganizationName(QStringLiteral("OpenRCT"));
+    app.setDesktopFileName(QStringLiteral("openrct"));
+    app.setWindowIcon(QIcon(QStringLiteral(":/icons/openrct.svg")));
 
     qRegisterMetaType<rct::TelemetrySnapshot>();
     qRegisterMetaType<rct::OidReadResult>();

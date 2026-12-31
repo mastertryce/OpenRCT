@@ -4,7 +4,7 @@ build
 dist
 packaging
 docs
-docker/rct-proxy
+docker/openrct-proxy
 *.AppImage
 *.tar
 *.zip

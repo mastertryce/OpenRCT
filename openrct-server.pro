@@ -2,7 +2,7 @@ QT += core network sql concurrent
 QT -= gui
 
 CONFIG += c++20 release console
-TARGET = rct-power-control-server
+TARGET = openrct-server
 TEMPLATE = app
 
 INCLUDEPATH += src

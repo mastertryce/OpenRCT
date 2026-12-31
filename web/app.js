@@ -316,7 +316,7 @@
 
     el('drawer-device-sub').textContent = valid
       ? `${s.deviceName || 'RCT'} · FW ${s.firmwareVersion || '—'}`
-      : 'Web · Server v1.4.0';
+      : 'Web · Server v2.0.0';
 
     const fb = el('overview-fault-banner');
     if (Array.isArray(s.activeFaults) && s.activeFaults.length > 0) {

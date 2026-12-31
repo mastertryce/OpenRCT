@@ -1,4 +1,4 @@
-name: Build & Publish rct-power-control-server (AMD64 & ARM64)
+name: Build & Publish openrct-server (AMD64 & ARM64)
 
 on:
   push:
@@ -10,10 +10,10 @@ on:
       - "src/server/**"
       - "web/**"
       - "resources/web.qrc"
-      - "rct-power-control-server.pro"
+      - "openrct-server.pro"
       - "rct-protocol-tests.pro"
       - "tests/**"
-      - "docker/rct-power-control-server/**"
+      - "docker/openrct-server/**"
       - ".dockerignore"
       - ".github/workflows/server-container.yml"
   pull_request:
@@ -23,10 +23,10 @@ on:
       - "src/server/**"
       - "web/**"
       - "resources/web.qrc"
-      - "rct-power-control-server.pro"
+      - "openrct-server.pro"
       - "rct-protocol-tests.pro"
       - "tests/**"
-      - "docker/rct-power-control-server/**"
+      - "docker/openrct-server/**"
       - ".dockerignore"
       - ".github/workflows/server-container.yml"
   workflow_dispatch:
@@ -59,10 +59,10 @@ jobs:
         run: |
           mkdir -p build/server
           cd build/server
-          qmake6 ../../rct-power-control-server.pro
+          qmake6 ../../openrct-server.pro
           make -j"$(nproc)"
-          ./rct-power-control-server --version
-          ./rct-power-control-server --port 18080 --no-proxy --upstream 127.0.0.1:19999 --data-dir /tmp/rct_ci_smoke &
+          ./openrct-server --version
+          ./openrct-server --port 18080 --no-proxy --upstream 127.0.0.1:19999 --data-dir /tmp/openrct_ci_smoke &
           SRV_PID=$!
           trap "kill ${SRV_PID} 2>/dev/null || true" EXIT
           for i in $(seq 1 20); do
@@ -92,11 +92,11 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
-          file: docker/rct-power-control-server/Dockerfile
+          file: docker/openrct-server/Dockerfile
           platforms: linux/amd64
           load: true
           push: false
-          tags: rct-power-control-server:pr
+          tags: openrct-server:pr
           cache-from: type=gha
 
       - name: Login to GHCR (main / tag)
@@ -110,13 +110,13 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
-          TAGS="-t ghcr.io/${OWNER}/rct-power-control-server:latest"
+          TAGS="-t ghcr.io/${OWNER}/openrct-server:latest"
           if [ "${{ github.ref_type }}" = "tag" ]; then
-            TAGS="${TAGS} -t ghcr.io/${OWNER}/rct-power-control-server:${{ github.ref_name }}"
+            TAGS="${TAGS} -t ghcr.io/${OWNER}/openrct-server:${{ github.ref_name }}"
           fi
           docker buildx build \
             --platform linux/amd64,linux/arm64 \
-            --file docker/rct-power-control-server/Dockerfile \
+            --file docker/openrct-server/Dockerfile \
             --cache-from type=gha \
             --cache-to type=gha,mode=max \
             --push \
@@ -129,21 +129,21 @@ jobs:
           mkdir -p dist
           docker buildx build \
             --platform linux/arm64 \
-            --file docker/rct-power-control-server/Dockerfile \
+            --file docker/openrct-server/Dockerfile \
             --cache-from type=gha \
             --load \
-            -t rct-power-control-server:latest \
+            -t openrct-server:latest \
             .
-          docker save -o dist/rct-power-control-server-arm64.tar rct-power-control-server:latest
-          ls -lh dist/rct-power-control-server-arm64.tar
+          docker save -o dist/openrct-server-arm64.tar openrct-server:latest
+          ls -lh dist/openrct-server-arm64.tar
 
-      - name: Attach rct-power-control-server-arm64.tar to GitHub Release (on tag)
+      - name: Attach openrct-server-arm64.tar to GitHub Release (on tag)
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
-            gh release upload "${GITHUB_REF_NAME}" dist/rct-power-control-server-arm64.tar --clobber
+            gh release upload "${GITHUB_REF_NAME}" dist/openrct-server-arm64.tar --clobber
           else
-            gh release create "${GITHUB_REF_NAME}" dist/rct-power-control-server-arm64.tar --generate-notes
+            gh release create "${GITHUB_REF_NAME}" dist/openrct-server-arm64.tar --generate-notes
           fi

@@ -1,20 +1,22 @@
 <div align="center">
 
-<img src="resources/rct-power-control.svg" alt="RCT Power Control Logo" width="76" height="76" />
+<img src="resources/openrct.svg" alt="OpenRCT Logo" width="76" height="76" />
 
-# RCT Power Control
+# OpenRCT
 
 **Steuerung, Monitoring & Proxy für RCT Power Photovoltaik-Wechselrichter und Batteriespeicher**
 
 Desktop-App (Linux, Windows, macOS) &amp; Headless-Server mit Web-Oberfläche (Docker · AMD64 / ARM64) · Lokal über TCP Port `8899` · ohne Cloud
 
-[![Release](https://img.shields.io/github/v/release/mastertryce/rct-power-control?style=flat-square&color=10b981)](https://github.com/mastertryce/rct-power-control/releases/latest)
-[![Desktop CI](https://img.shields.io/github/actions/workflow/status/mastertryce/rct-power-control/release.yml?branch=main&style=flat-square&label=Desktop%20CI)](https://github.com/mastertryce/rct-power-control/actions/workflows/release.yml)
-[![Server CI](https://img.shields.io/github/actions/workflow/status/mastertryce/rct-power-control/server-container.yml?branch=main&style=flat-square&label=Server%20Container)](https://github.com/mastertryce/rct-power-control/actions/workflows/server-container.yml)
+[![Release](https://img.shields.io/github/v/release/mastertryce/OpenRCT?style=flat-square&color=10b981)](https://github.com/mastertryce/OpenRCT/releases/latest)
+[![Desktop CI](https://img.shields.io/github/actions/workflow/status/mastertryce/OpenRCT/release.yml?branch=main&style=flat-square&label=Desktop%20CI)](https://github.com/mastertryce/OpenRCT/actions/workflows/release.yml)
+[![Server CI](https://img.shields.io/github/actions/workflow/status/mastertryce/OpenRCT/server-container.yml?branch=main&style=flat-square&label=Server%20Container)](https://github.com/mastertryce/OpenRCT/actions/workflows/server-container.yml)
 [![Qt6 / C++20](https://img.shields.io/badge/Qt6-C%2B%2B20-3daee9?style=flat-square&logo=qt&logoColor=white)](https://www.qt.io/)
 [![Lizenz: GPL-3.0](https://img.shields.io/badge/Lizenz-GPL--3.0-blue?style=flat-square)](LICENSE)
 
 </div>
+
+> **Hinweis zur Umbenennung:** Dieses Projekt hieß bis `v1.4.0` *RCT Power Control* und wird ab `v2.0.0` als **OpenRCT** weitergeführt (um Verwechslungen mit der gleichnamigen App zu vermeiden). Bestehende `/data`-Volumes und alle `RCT_*`-Umgebungsvariablen bleiben unverändert kompatibel; Desktop-Einstellungen werden beim ersten Start automatisch übernommen.
 
 <br />
 
@@ -22,18 +24,18 @@ Desktop-App (Linux, Windows, macOS) &amp; Headless-Server mit Web-Oberfläche (D
   <tr>
     <td width="50%" align="center" valign="top">
       <a href="docs/screenshots/web/01-overview-dark.png">
-        <img src="docs/screenshots/web/01-overview-dark.png" alt="Web-Oberfläche (rct-power-control-server) – Übersicht" width="100%" />
+        <img src="docs/screenshots/web/01-overview-dark.png" alt="Web-Oberfläche (openrct-server) – Übersicht" width="100%" />
       </a>
       <br />
-      <strong>Web-Oberfläche (<code>rct-power-control-server</code>)</strong><br />
+      <strong>Web-Oberfläche (<code>openrct-server</code>)</strong><br />
       <sub>Dauerbetrieb als Container auf NAS, Raspberry Pi, Proxmox oder MikroTik RB5009 — mit Web-UI, SQLite-Archiv und integriertem Proxy.</sub>
     </td>
     <td width="50%" align="center" valign="top">
       <a href="docs/screenshots/01-overview.png">
-        <img src="docs/screenshots/01-overview.png" alt="Desktop-App (RCT Power Control) – Übersicht" width="100%" />
+        <img src="docs/screenshots/01-overview.png" alt="Desktop-App (OpenRCT) – Übersicht" width="100%" />
       </a>
       <br />
-      <strong>Desktop-App (<code>rct-power-control</code>)</strong><br />
+      <strong>Desktop-App (<code>openrct</code>)</strong><br />
       <sub>Native Qt6-Anwendung für Linux, Windows und macOS mit System-Tray, PDF-Bericht und direktem LAN-Zugriff.</sub>
     </td>
   </tr>
@@ -41,7 +43,7 @@ Desktop-App (Linux, Windows, macOS) &amp; Headless-Server mit Web-Oberfläche (D
 
 ---
 
-## Web-Oberfläche (`rct-power-control-server`)
+## Web-Oberfläche (`openrct-server`)
 
 Die Weboberfläche nutzt ein offline eingebettetes Material-Design-3-Layout ohne externe CDNs und läuft auf Desktop und Smartphone gleichermaßen.
 
@@ -75,10 +77,10 @@ Die Weboberfläche nutzt ein offline eingebettetes Material-Design-3-Layout ohne
     </td>
     <td width="50%" align="center" valign="top">
       <a href="docs/screenshots/web/06-proxy-server.png">
-        <img src="docs/screenshots/web/06-proxy-server.png" alt="Integrierter RCT-Proxy und Server-Protokoll" width="100%" />
+        <img src="docs/screenshots/web/06-proxy-server.png" alt="Integrierter OpenRCT-Proxy und Server-Protokoll" width="100%" />
       </a>
       <br />
-      <strong>Integrierter RCT-Proxy (:8899)</strong><br />
+      <strong>Integrierter OpenRCT-Proxy (:8899)</strong><br />
       <sub>Bündelt Home Assistant, evcc und die RCT Power App über eine Verbindung mit Cache, Read-Only-Modus und Protokoll.</sub>
     </td>
   </tr>
@@ -104,7 +106,7 @@ Die Weboberfläche nutzt ein offline eingebettetes Material-Design-3-Layout ohne
 
 ---
 
-## Desktop-App (`rct-power-control`)
+## Desktop-App (`openrct`)
 
 Die native Desktop-Anwendung bietet denselben Funktionsumfang inklusive System-Tray, direktem PDF-Bericht und nativem System-Theme.
 
@@ -171,8 +173,8 @@ Die native Desktop-Anwendung bietet denselben Funktionsumfang inklusive System-T
   <table>
     <tr>
       <td width="50%" align="center" valign="top">
-        <img src="docs/screenshots/10-rct-proxy.png" alt="Desktop – RCT-Proxy" width="100%" /><br />
-        <sub><strong>RCT-Proxy</strong> — Eingebauter Multiplexing-Proxy mit Cache und Read-Only-Modus.</sub>
+        <img src="docs/screenshots/10-rct-proxy.png" alt="Desktop – OpenRCT-Proxy" width="100%" /><br />
+        <sub><strong>OpenRCT-Proxy</strong> — Eingebauter Multiplexing-Proxy mit Cache und Read-Only-Modus.</sub>
       </td>
       <td width="50%" align="center" valign="top">
         <img src="docs/screenshots/04-grid-diagnostics.png" alt="Desktop – Netz & Diagnose" width="100%" /><br />
@@ -200,7 +202,7 @@ Die native Desktop-Anwendung bietet denselben Funktionsumfang inklusive System-T
 * **Monitoring & Diagnose:** Live-Energiefluss, Leistungsverlauf, 3-Phasen-Werte, 96-Zellen-Heatmap, Verlaufsdaten (19 Logger-Kanäle mit CSV-/JSON-Export), Ereignis-Historie und PDF/HTML-Bericht.
 * **Energiemanagement:** 1-Klick-Szenarien (Sommer, Winter, Wallbox-Sperre, Notstrom, Zwangsladung), grafischer 7-Tage-Zeitplan-Editor (`schedule[0..9]`), Überschuss-Relais und `use_grid_power_enable`.
 * **Dynamische Stromtarife:** Automatische Steuerung über **aWATTar (DE/AT)** oder **Tibber** (inkl. 15-Minuten-Slots) mit konfigurierbarer Ladegrenze, Ziel-SOC und Entladesperre; Aktualisierung im Serverbetrieb alle 15 Minuten.
-* **Eingebauter RCT-Proxy:** Bündelt mehrere Clients (z. B. Home Assistant, evcc, RCT Power App) über eine einzige Wechselrichter-Verbindung mit TTL-Cache, Request-Coalescing, Write-Retry und optionalem Read-Only-Modus + IP-Allowlist.
+* **Eingebauter TCP-Proxy:** Bündelt mehrere Clients (z. B. Home Assistant, evcc, RCT Power App) über eine einzige Wechselrichter-Verbindung mit TTL-Cache, Request-Coalescing, Write-Retry und optionalem Read-Only-Modus + IP-Allowlist.
 * **Langzeitarchiv & Wirtschaftlichkeit:** Lokales SQLite-Archiv (Tages-/Monatswerte), Energiebilanzen sowie Ersparnis- und Amortisationsrechner.
 * **Sicherheit & Backups:** 3 Rollenstufen (*Benutzer*, *Installateur*, *Heiphoss*), Passwortschutz in der Web-UI (`PBKDF2-SHA256`), automatische Vor-Schreib-Backups mit Ein-Klick-Rollback sowie Konfigurations-Snapshots mit Diff-Ansicht.
 * **Desktop-Komfort:** System-Tray mit aktuellem SOC, Schnellmenü und optionale Hinweise bei Störungen, Netzausfall oder Zell-Drift.
@@ -211,40 +213,40 @@ Die native Desktop-Anwendung bietet denselben Funktionsumfang inklusive System-T
 
 ## Installation & Schnellstart
 
-Alle fertigen Pakete und Offline-Container-Images stehen auf der [**Releases-Seite**](https://github.com/mastertryce/rct-power-control/releases/latest) bereit.
+Alle fertigen Pakete und Offline-Container-Images stehen auf der [**Releases-Seite**](https://github.com/mastertryce/OpenRCT/releases/latest) bereit.
 
 ### 1. Server-Container mit Web-UI & Proxy (`linux/amd64` & `linux/arm64`)
 
 ```bash
-docker pull ghcr.io/mastertryce/rct-power-control-server:latest
-docker run -d --name rct-power-control-server --restart unless-stopped \
+docker pull ghcr.io/mastertryce/openrct-server:latest
+docker run -d --name openrct-server --restart unless-stopped \
   -p 8080:8080 -p 8899:8899 \
   -v ./data:/data \
   -e RCT_UPSTREAM=192.168.178.100:8899 \
   -e TZ=Europe/Berlin \
-  ghcr.io/mastertryce/rct-power-control-server:latest
+  ghcr.io/mastertryce/openrct-server:latest
 ```
 
 * Web-Oberfläche: `http://<SERVER-IP>:8080` (Passwort beim ersten Öffnen im Browser setzen oder via `RCT_ADMIN_PASSWORD` vorgeben)
 * Integrierter TCP-Proxy: `<SERVER-IP>:8899`
-* Vollständige Anleitung für **Umgebungsvariablen, Docker Compose und MikroTik RB5009 (RouterOS 7)**: [docker/rct-power-control-server/README.md](docker/rct-power-control-server/README.md)
+* Vollständige Anleitung für **Umgebungsvariablen, Docker Compose und MikroTik RB5009 (RouterOS 7)**: [docker/openrct-server/README.md](docker/openrct-server/README.md)
 
-### 2. Minimaler RCT-Proxy Container (`linux/amd64` & `linux/arm64`)
+### 2. Minimaler OpenRCT-Proxy Container (`linux/amd64` & `linux/arm64`)
 
 Für Setups, die ausschließlich einen schlanken TCP-Proxy ohne Web-UI und Archiv benötigen:
 
 ```bash
-docker pull ghcr.io/mastertryce/rct-proxy:latest
+docker pull ghcr.io/mastertryce/openrct-proxy:latest
 ```
 
-Anleitung für Docker und MikroTik RB5009: [docker/rct-proxy/README.md](docker/rct-proxy/README.md)
+Anleitung für Docker und MikroTik RB5009: [docker/openrct-proxy/README.md](docker/openrct-proxy/README.md)
 
 ### 3. Desktop-App — Linux
 
 **AppImage (Ubuntu 22.04+, Debian, Mint, Fedora, Arch, CachyOS):**
 ```bash
-chmod +x RCT-Power-Control-x86_64.AppImage
-./RCT-Power-Control-x86_64.AppImage
+chmod +x OpenRCT-x86_64.AppImage
+./OpenRCT-x86_64.AppImage
 ```
 Oder mit Startmenü-Eintrag installieren:
 ```bash
@@ -254,7 +256,7 @@ Oder mit Startmenü-Eintrag installieren:
 **Arch Linux / CachyOS:**
 ```bash
 # Fertiges Paket aus den Releases:
-sudo pacman -U rct-power-control-*-x86_64.pkg.tar.zst
+sudo pacman -U openrct-*-x86_64.pkg.tar.zst
 
 # Oder selbst bauen:
 cd packaging/arch
@@ -275,8 +277,8 @@ makepkg -si
 
 ### 4. Desktop-App — Windows (Portable ZIP)
 
-1. `RCT-Power-Control-win64-portable.zip` von den [Releases](https://github.com/mastertryce/rct-power-control/releases/latest) herunterladen und entpacken.
-2. `rct-power-control.exe` starten — kein Installer und keine zusätzlichen Laufzeitpakete nötig.
+1. `OpenRCT-win64-portable.zip` von den [Releases](https://github.com/mastertryce/OpenRCT/releases/latest) herunterladen und entpacken.
+2. `openrct.exe` starten — kein Installer und keine zusätzlichen Laufzeitpakete nötig.
 3. Beim ersten Start ggf. SmartScreen bestätigen und den LAN-Zugriff in der Firewall erlauben.
 
 ### 5. Desktop-App — macOS (experimentell, aus den Quellen)
@@ -284,7 +286,7 @@ makepkg -si
 ```bash
 brew install qtbase qtsvg
 ./packaging/macos/build-macos.sh
-open dist   # enthält "RCT Power Control.app"
+open dist   # enthält "OpenRCT.app"
 ```
 Das Paket enthält Qt und läuft ohne Homebrew. Es ist ad hoc signiert und an die macOS-Version des Build-Rechners gebunden; beim ersten Start fragt macOS nach dem Zugriff auf das lokale Netzwerk.
 

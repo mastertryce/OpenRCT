@@ -3,9 +3,9 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleName</key>
-	<string>RCT Power Control</string>
+	<string>OpenRCT</string>
 	<key>CFBundleDisplayName</key>
-	<string>RCT Power Control</string>
+	<string>OpenRCT</string>
 	<key>CFBundleExecutable</key>
 	<string>${EXECUTABLE_NAME}</string>
 	<key>CFBundleIdentifier</key>
@@ -31,6 +31,6 @@
 	<key>NSSupportsAutomaticGraphicsSwitching</key>
 	<true/>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>RCT Power Control verbindet sich im lokalen Netzwerk mit dem Wechselrichter.</string>
+	<string>OpenRCT verbindet sich im lokalen Netzwerk mit dem Wechselrichter.</string>
 </dict>
 </plist>

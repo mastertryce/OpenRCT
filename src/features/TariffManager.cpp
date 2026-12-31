@@ -210,7 +210,7 @@ void TariffManager::fetchPrices(const TariffAutomationConfig& cfg) {
         const qint64 startMs = nowMs - 2LL * 3600LL * 1000LL;
         const qint64 endMs = nowMs + 36LL * 3600LL * 1000LL;
         QNetworkRequest req(QUrl(QStringLiteral("%1?start=%2&end=%3").arg(base).arg(startMs).arg(endMs)));
-        req.setHeader(QNetworkRequest::UserAgentHeader, QStringLiteral("RCT-Power-Control/1.1.0"));
+        req.setHeader(QNetworkRequest::UserAgentHeader, QStringLiteral("OpenRCT/2.0.0"));
         reply = m_nam.get(req);
     } else {
         if (cfg.tibberToken.trimmed().isEmpty()) {

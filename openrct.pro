@@ -1,7 +1,7 @@
 QT += core gui widgets network concurrent svg sql printsupport
 
 CONFIG += c++20 release
-TARGET = rct-power-control
+TARGET = openrct
 TEMPLATE = app
 
 INCLUDEPATH += src
@@ -48,14 +48,14 @@ macx {
     VERSION = $$system(sed -n \'s/.*setApplicationVersion.*\"\\([0-9.]*\\)\".*/\\1/p\' $$shell_quote($$PWD/src/main.cpp))
     QMAKE_TARGET_BUNDLE_PREFIX = io.github.mastertryce
     QMAKE_INFO_PLIST = packaging/macos/Info.plist
-    ICON = packaging/macos/rct-power-control.icns
+    ICON = packaging/macos/openrct.icns
 }
 
 win32 {
     DEFINES += NOMINMAX
-    RC_ICONS = packaging/windows/rct-power-control.ico
-    QMAKE_TARGET_PRODUCT = "RCT Power Control"
-    QMAKE_TARGET_DESCRIPTION = "Native Qt6 desktop application for RCT Power PV inverters"
+    RC_ICONS = packaging/windows/openrct.ico
+    QMAKE_TARGET_PRODUCT = "OpenRCT"
+    QMAKE_TARGET_DESCRIPTION = "OpenRCT – Native Qt6 desktop application for RCT Power PV inverters"
     QMAKE_TARGET_COPYRIGHT = "GPL-3.0-or-later"
     win32-msvc* {
         QMAKE_CXXFLAGS += /utf-8

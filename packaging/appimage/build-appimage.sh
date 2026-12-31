@@ -6,10 +6,10 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
 
 echo "==> Building Ubuntu 22.04 AppImage builder image..."
-docker build --network=host -f "$SCRIPT_DIR/Dockerfile.appimage" -t rct-power-appimage-builder "$ROOT_DIR"
+docker build --network=host -f "$SCRIPT_DIR/Dockerfile.appimage" -t openrct-appimage-builder "$ROOT_DIR"
 
-echo "==> Compiling & packaging universal RCT-Power-Control-x86_64.AppImage..."
+echo "==> Compiling & packaging universal OpenRCT-x86_64.AppImage..."
 mkdir -p "$ROOT_DIR/dist"
-docker run --rm --network=host -v "$ROOT_DIR:/src" rct-power-appimage-builder
+docker run --rm --network=host -v "$ROOT_DIR:/src" openrct-appimage-builder
 
-echo "✅ Universal AppImage ready at: $ROOT_DIR/dist/RCT-Power-Control-x86_64.AppImage"
+echo "✅ Universal AppImage ready at: $ROOT_DIR/dist/OpenRCT-x86_64.AppImage"

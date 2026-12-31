@@ -1,13 +1,13 @@
-# rct-power-control-server — Web-UI, Archiv & TCP-Proxy (AMD64 & ARM64)
+# openrct-server — Web-UI, Archiv & TCP-Proxy (AMD64 & ARM64)
 
-`rct-power-control-server` bündelt die Funktionen von **RCT Power Control** in einem Headless-Container (ohne GUI-Bibliotheken):
+`openrct-server` bündelt die Funktionen von **OpenRCT** in einem Headless-Container (ohne GUI-Bibliotheken):
 
 * **Web-Oberfläche & API (Port `8080`):** Responsive Material-Design-3-Oberfläche für Desktop und Smartphone (komplett offline, keine externen CDNs).
 * **Integrierter TCP-Proxy (Port `8899`):** Hält genau eine TCP-Verbindung zum Wechselrichter und teilt sie zwischen Web-UI, Archiv, Home Assistant, evcc und der RCT Power App (inkl. TTL-Cache, Request-Coalescing, Prioritäts-Warteschlange und Write-Retry).
 * **Dauerhafte Speicherung (`/data`):** SQLite-Langzeitarchiv (`archive.db`), Server-Konfiguration (`server.json`), Passwort-Hash (`auth.json`), Backups und Snapshots.
 * **Architekturen:** `linux/amd64` und `linux/arm64` (z. B. Raspberry Pi, NAS, Proxmox, MikroTik RB5009 mit angehängtem USB-Speicher).
 
-*Hinweis:* Wer ausschließlich einen minimalen TCP-Proxy (~2–3 MB) ohne Web-UI und Archiv benötigt, kann weiterhin den separaten Container `ghcr.io/mastertryce/rct-proxy` nutzen (siehe [docker/rct-proxy/README.md](../rct-proxy/README.md)).
+*Hinweis:* Wer ausschließlich einen minimalen TCP-Proxy (~2–3 MB) ohne Web-UI und Archiv benötigt, kann den separaten Container `ghcr.io/mastertryce/openrct-proxy` nutzen (siehe [docker/openrct-proxy/README.md](../openrct-proxy/README.md)). Alle `RCT_*`-Umgebungsvariablen und bestehende `/data`-Volumes von `rct-power-control-server` bleiben unverändert kompatibel.
 
 <p align="center">
   <img src="../../docs/screenshots/web/01-overview-dark.png" alt="Web-Oberfläche – Übersicht" width="96%" />
@@ -30,8 +30,8 @@
       <sub><strong>Zeitpläne &amp; Einstellungen</strong></sub>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="../../docs/screenshots/web/06-proxy-server.png" alt="RCT-Proxy & Protokoll" width="100%" /><br />
-      <sub><strong>RCT-Proxy &amp; Protokoll</strong></sub>
+      <img src="../../docs/screenshots/web/06-proxy-server.png" alt="OpenRCT-Proxy & Protokoll" width="100%" /><br />
+      <sub><strong>OpenRCT-Proxy &amp; Protokoll</strong></sub>
     </td>
   </tr>
 </table>
@@ -69,7 +69,7 @@
 ## Schnellstart mit Docker Compose
 
 ```bash
-cd docker/rct-power-control-server
+cd docker/openrct-server
 docker compose up -d
 ```
 
@@ -80,7 +80,7 @@ Danach ist die Web-UI unter `http://<SERVER-IP>:8080` und der Proxy unter `<SERV
 Der Build-Context ist das Repository-Hauptverzeichnis:
 
 ```bash
-docker build -f docker/rct-power-control-server/Dockerfile -t rct-power-control-server:latest .
+docker build -f docker/openrct-server/Dockerfile -t openrct-server:latest .
 ```
 
 ---
@@ -95,39 +95,39 @@ docker build -f docker/rct-power-control-server/Dockerfile -t rct-power-control-
 
 ### 1. Virtuelle Netzwerkkarte (`veth`) & Mount anlegen
 ```routeros
-/interface/veth/add name=veth-rct-server address=192.168.178.251/24 gateway=192.168.178.1
-/interface/bridge/port/add bridge=bridge interface=veth-rct-server
-/container/mounts/add list=rct-server-data src=usb1/rct-server-data dst=/data
+/interface/veth/add name=veth-openrct-server address=192.168.178.251/24 gateway=192.168.178.1
+/interface/bridge/port/add bridge=bridge interface=veth-openrct-server
+/container/mounts/add list=openrct-server-data src=usb1/openrct-server-data dst=/data
 ```
 
 ### 2. Umgebungsvariablen anlegen (RouterOS ≥ 7.20)
 ```routeros
-/container/envs/add list=rct-server key=RCT_UPSTREAM value=192.168.178.100:8899
-/container/envs/add list=rct-server key=RCT_PROXY_ENABLED value=true
-/container/envs/add list=rct-server key=RCT_PROXY_READ_ONLY value=false
-/container/envs/add list=rct-server key=TZ value=Europe/Berlin
+/container/envs/add list=openrct-server key=RCT_UPSTREAM value=192.168.178.100:8899
+/container/envs/add list=openrct-server key=RCT_PROXY_ENABLED value=true
+/container/envs/add list=openrct-server key=RCT_PROXY_READ_ONLY value=false
+/container/envs/add list=openrct-server key=TZ value=Europe/Berlin
 ```
 > *Hinweis für ältere RouterOS-Versionen (`< 7.20`):* `name=` statt `list=` (bei `envs` und `mounts`) sowie `envlist=` / `mounts=` statt `envlists=` / `mountlists=` verwenden.
 
 ### 3a. Container aus GHCR laden
 ```routeros
 /container/config/set registry-url=https://ghcr.io tmpdir=usb1/tmp-container
-/container/add remote-image=mastertryce/rct-power-control-server:latest \
-  interface=veth-rct-server envlists=rct-server mountlists=rct-server-data \
-  root-dir=usb1/rct-server-root start-on-boot=yes logging=yes
+/container/add remote-image=mastertryce/openrct-server:latest \
+  interface=veth-openrct-server envlists=openrct-server mountlists=openrct-server-data \
+  root-dir=usb1/openrct-server-root start-on-boot=yes logging=yes
 ```
 
 ### 3b. Alternative: Offline-`.tar` aus den GitHub Releases
-Lade `rct-power-control-server-arm64.tar` von den [Releases](https://github.com/mastertryce/rct-power-control/releases/latest) herunter, kopiere sie auf `usb1/` und importiere sie:
+Lade `openrct-server-arm64.tar` von den [Releases](https://github.com/mastertryce/OpenRCT/releases/latest) herunter, kopiere sie auf `usb1/` und importiere sie:
 ```routeros
-/container/add file=usb1/rct-power-control-server-arm64.tar \
-  interface=veth-rct-server envlists=rct-server mountlists=rct-server-data \
-  root-dir=usb1/rct-server-root start-on-boot=yes logging=yes
+/container/add file=usb1/openrct-server-arm64.tar \
+  interface=veth-openrct-server envlists=openrct-server mountlists=openrct-server-data \
+  root-dir=usb1/openrct-server-root start-on-boot=yes logging=yes
 ```
 
 ### 4. Starten & prüfen
 ```routeros
-/container/start [find where interface=veth-rct-server]
+/container/start [find where interface=veth-openrct-server]
 /log/print where topics~"container"
 ```
 

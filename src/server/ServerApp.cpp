@@ -252,7 +252,7 @@ bool ServerApp::start(const ServerConfig& cliOverrides,
     } else {
         m_cfg.dataDir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
         if (m_cfg.dataDir.isEmpty()) {
-            m_cfg.dataDir = QDir::homePath() + QStringLiteral("/.local/share/rct-power-control-server");
+            m_cfg.dataDir = QDir::homePath() + QStringLiteral("/.local/share/openrct-server");
         }
     }
     QDir().mkpath(m_cfg.dataDir);
@@ -289,7 +289,7 @@ bool ServerApp::start(const ServerConfig& cliOverrides,
     }
 
     appendLog(QStringLiteral("INFO"),
-              QStringLiteral("rct-power-control-server gestartet: Web-UI http://%1:%2 | Upstream %3 | Proxy %4 | Auth %5")
+              QStringLiteral("openrct-server gestartet: Web-UI http://%1:%2 | Upstream %3 | Proxy %4 | Auth %5")
                   .arg(m_cfg.httpHost)
                   .arg(m_http.serverPort())
                   .arg(m_cfg.upstreamHost.isEmpty()
@@ -600,7 +600,7 @@ QJsonObject ServerApp::buildServerConfigJson() const {
 
 QJsonObject ServerApp::buildStateJson(const HttpRequest& req) const {
     QJsonObject o;
-    o[QStringLiteral("version")] = QStringLiteral("1.4.0");
+    o[QStringLiteral("version")] = QStringLiteral("2.0.0");
     o[QStringLiteral("serverTimeMs")] = QDateTime::currentMSecsSinceEpoch();
     o[QStringLiteral("auth")] = buildAuthStatusJson(req);
     o[QStringLiteral("config")] = buildServerConfigJson();
@@ -643,7 +643,7 @@ void ServerApp::registerRoutes() {
     m_http.route(QStringLiteral("GET"), QStringLiteral("/api/health"), [this](const HttpRequest&) {
         QJsonObject o;
         o[QStringLiteral("ok")] = true;
-        o[QStringLiteral("version")] = QStringLiteral("1.4.0");
+        o[QStringLiteral("version")] = QStringLiteral("2.0.0");
         o[QStringLiteral("proxyRunning")] = m_proxy.isRunning();
         o[QStringLiteral("telemetryValid")] = m_lastSnap.valid;
         return HttpResponse::jsonObj(200, o);

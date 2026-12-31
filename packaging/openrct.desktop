@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=OpenRCT
+GenericName=Photovoltaik- & Speicher-Steuerung
+Comment=OpenRCT – Native Qt6 Desktop-App für RCT Power Wechselrichter und Batteriespeicher
+Exec=openrct
+Icon=openrct
+Terminal=false
+Categories=Utility;System;Monitor;Qt;KDE;
+Keywords=OpenRCT;RCT;Power;PV;Solar;Photovoltaik;Batterie;Wechselrichter;
+StartupWMClass=openrct
